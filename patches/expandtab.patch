@@ -1,0 +1,11 @@
+--- a/src/config.h	2026-12-19 10:23:57.487639454 +0000
++++ b/src/config.h	2026-12-19 10:23:57.490896247 +0000
+@@ -6,7 +6,7 @@
+ #define HDLE_VERSION  "0.3"
+ 
+ #define TAB_WIDTH       4
+-#define EXPAND_TAB      0
++#define EXPAND_TAB      1
+ #define AUTO_INDENT     1
+ #define LINE_NUMBERS    1
+ #define SCROLL_MARGIN   3

@@ -1,0 +1,18 @@
+Patches are plain unified diffs against the base tree. Apply from the repo root:
+
+    patch -p1 < patches/expandtab.patch
+
+or with git:
+
+    git apply patches/expandtab.patch
+
+Make your own the usual way: copy the tree, edit, then
+
+    diff -u a/src/config.h b/src/config.h > patches/mything.patch
+
+Try to keep a patch to one file. Most settings are in src/config.h, and the
+terminal colours are all in the SGR_* block there, so a theme is one small diff.
+If two patches touch the same lines you will have to merge by hand, that's
+just how patches are.
+
+expandtab.patch   Tab key inserts spaces instead of a tab character

@@ -1,0 +1,99 @@
+HDLE keybinds
+==============
+
+MODES
+  NORMAL      start-up, or press Esc
+  INSERT      i a I A o O C c...      leave: Esc
+  VISUAL      v                       leave: Esc or v
+  V-LINE      V                       leave: Esc or V
+
+Counts work almost everywhere: 5j  3dd  2dw  12G  3J  5u
+
+MOVEMENT (NORMAL, VISUAL, and after d / y / c)
+  h j k l          left, down, up, right
+  Arrow keys       same as h j k l
+  w / b            next / previous word
+  0 / Home         start of line
+  ^                first non-blank character
+  $ / End          end of line
+  gg               first line (12gg = line 12)
+  G                last line  (12G  = line 12)
+  { / }            previous / next blank-line break
+  %                matching bracket ( ) [ ] { }
+  PgUp / PgDn      one screen up / down
+  :123             go to line 123
+
+SEARCH
+  /text Enter      search forward
+  ?text Enter      search backward
+  n / N            next / previous match
+  *                search for word under cursor
+  (lowercase query ignores case; any capital makes it exact)
+
+ENTER INSERT MODE
+  i                before cursor
+  a                after cursor
+  I                at first non-blank of line
+  A                at end of line
+  o / O            new line below / above
+  C                change to end of line
+  cc               change whole line
+  c{motion}        change over a motion (cw, c$, c}, ...)
+
+EDITING (NORMAL)
+  x                delete character(s) under cursor
+  dd               delete line(s)
+  D                delete to end of line
+  d{motion}        delete over a motion (dw, d$, dgg, dG, d}, ...)
+  yy / Y           copy line(s)
+  y{motion}        copy over a motion
+  p / P            paste after / before
+  J                join line with the next one
+  r{char}          replace character under cursor
+  >> / <<          indent / unindent line(s)
+  u                undo (unlimited)
+  Ctrl-R           redo
+
+VISUAL / V-LINE
+  (any movement)   extend selection
+  o                jump to other end of selection
+  v / V            switch between character and line selection
+  Ctrl-C           COPY to system clipboard
+  Ctrl-X           CUT to system clipboard
+  y                copy to system clipboard
+  d / x            delete selection
+  c                delete selection and start typing
+  > / <            indent / unindent selected lines
+  Esc              cancel
+
+INSERT MODE
+  (type)           inserts text, UTF-8 supported
+  Enter            new line (keeps indentation)
+  Backspace        delete previous character
+  Del              delete next character
+  Tab              tab (or spaces, see config)
+  Arrows, Home, End, PgUp, PgDn   move (starts a new undo step)
+  Esc              back to NORMAL
+  Terminal paste   (Ctrl+Shift+V) inserted as-is, one undo step
+
+COMMANDS (type : in NORMAL mode)
+  :w               save
+  :w name          save as
+  :q               quit (refuses if unsaved)
+  :q!              quit and discard changes
+  :wq   or  :x     save and quit
+  :123             go to line 123
+  In the prompt: Enter = run, Esc = cancel
+
+CLIPBOARD
+  Copy:   VISUAL select, then Ctrl-C (or y). Paste anywhere on the system.
+  Paste:  p / P pastes the system clipboard if another app changed it,
+          otherwise the last copy/delete. Terminal paste also works.
+  d / x / c do NOT overwrite the system clipboard (option in config.h).
+  Needs xclip, xsel or wl-clipboard installed (else OSC 52 fallback).
+  Note: Ctrl+Shift+C belongs to the terminal and cannot be bound.
+
+COMMAND LINE
+  hdle file        open file (created on :w if missing)
+  hdle -v          version
+  hdle -h          usage
